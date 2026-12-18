@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Выкуйте свой QR-код</h1><div class="cols"><div>
+<section class="plate"><h2>Заготовка</h2><input id="url" placeholder="Ссылка: https://…" aria-label="Ссылка"></section>
+<section class="plate"><h2>Форма</h2><div class="row" id="shapes"></div><label>Толщина линий<input type="range" id="w" min="70" max="100"></label></section>
+<section class="plate"><h2>Металл</h2><div class="cap">Сплав</div><div id="families"></div><div class="cap">Тон</div><div id="tones"></div><div class="cap">Заливка</div><div class="row" id="fill"></div></section>
+<section class="plate"><h2>Отделка</h2><div class="row" id="bg"></div><label class="switch"><input type="checkbox" id="seal"><span class="track"></span>Печать кузницы в центре</label><input id="cap" maxlength="24" placeholder="Подпись под кодом" aria-label="Подпись"></section></div>
+<div class="side"><div id="stage"><img class="hammer" src="/static/img/hammer.webp" alt=""><div id="card"></div><img class="anvil" src="/static/img/anvil.webp" alt=""></div>
+<button class="go" id="go"><span>Выковать и скачать</span></button>
+{% if user %}<p class="hint" id="who">Каждый выкованный код сохраняется в <a href="/arsenal">Арсенале</a>, и в нём можно поменять ссылку.</p>{% else %}<p class="hint">Раздали QR, а страница переехала? Войдите: в сохранённом коде ссылку можно заменить, и все уже розданные копии поведут на новое место. <a href="/login">Войти</a> Без входа код лежит в Арсенале только до обновления страницы.</p>{% endif %}<p id="note" role="status"></p></div></div>{% endblock %}{% block js %}<script src="/static/forge.js"></script>{% endblock %}
