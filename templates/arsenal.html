@@ -1,9 +1,0 @@
-{% extends "base.html" %}{% block body %}<h1>Арсенал</h1><p id="note" role="status"></p><div class="grid" id="list"></div>{% endblock %}{% block js %}<script>const IN={{ 'true' if user else 'false' }};
-const list=document.getElementById('list'),note=document.getElementById('note');
-async function load(){await logoReady;const all=IN?await api('/api/qr','GET'):Guest.all();list.innerHTML='';note.innerHTML=IN?(all.length?'':'Здесь пока пусто. <a href="/">Выкуйте первый код</a>.'):'Коды без аккаунта живут до обновления страницы. <a href="/login">Войдите</a>, и они сохранятся, а ссылки можно будет менять.';
-for(const x of all){const q=render(x.style,x.short,x.style.cap,LOGO),e=document.createElement('article');e.className='plate';
-e.innerHTML=q.svg+'<input aria-label="Название" maxlength="60"><input aria-label="Ссылка"><p></p><div class="row"><button class="chip">Перековать ссылку</button><button class="chip">Скачать</button><button class="chip">Переплавить</button></div>';
-const [t,u]=e.querySelectorAll('input'),[s,d,del]=e.querySelectorAll('button');t.value=x.title;u.value=x.url;e.querySelector('p').textContent='Переходов: '+x.hits;if(x.guest){t.disabled=u.disabled=s.hidden=true;e.querySelector('p').textContent='Временный код: исчезнет при обновлении страницы'}
-s.onclick=async()=>{try{await api('/api/qr/'+x.code,'PATCH',{title:t.value,url:u.value});note.textContent='Ссылка заменена. Сам QR остался прежним.'}catch(err){note.textContent=err.message}};
-d.onclick=()=>png(q,'qr-'+x.code);del.textContent='Удалить';del.onclick=async()=>{if(x.guest){Guest.del(x.code);return load()}if(confirm('Удалить код? Напечатанный QR перестанет работать.')){await api('/api/qr/'+x.code,'DELETE');load()}};list.append(e)}}
-load();</script>{% endblock %}
