@@ -1,9 +1,0 @@
-{% extends "base.html" %}{% block body %}<h1>{{ 'Ваш профиль' if user else 'Вход в гильдию' }}</h1><section class="plate narrow">{% if user %}<p>Вы вошли как <b>{{user}}</b>.</p><button class="chip" id="out">Выйти</button>{% else %}<p class="pitch">Вы раздали QR людям, а ссылка устарела? В Арсенале адрес меняется за секунду, коды перепечатывать не нужно: все они поведут на новую страницу.</p><div id="gbtn"></div><div id="tgbtn"></div><p id="note" role="status"></p>{% endif %}</section>{% endblock %}{% block js %}<script src="https://accounts.google.com/gsi/client" async></script><script>
-const GID="{{gid}}",TG="{{tg}}",o=document.getElementById('out');
-if(o)o.onclick=async()=>{await api('/api/logout','POST');location='/'};
-window.onGoogleLibraryLoad=()=>{if(!window.gbtn)return;if(!GID){gbtn.remove();if(!TG)note.textContent='Вход не настроен на сервере.';return}
-google.accounts.id.initialize({client_id:GID,callback:async r=>{try{await api('/api/google','POST',{credential:r.credential});location='/arsenal'}catch(e){note.textContent=e.message}}});
-google.accounts.id.renderButton(gbtn,{theme:'filled_black',size:'large',text:'continue_with',locale:'ru',width:300})};
-window.onTg=async u=>{try{await api('/api/telegram','POST',u);location='/arsenal'}catch(e){note.textContent=e.message}};
-if(window.tgbtn){if(!TG)tgbtn.remove();else{const s=document.createElement('script');s.async=true;s.src='https://telegram.org/js/telegram-widget.js?22';s.dataset.telegramLogin=TG;s.dataset.size='large';s.dataset.onauth='onTg(user)';tgbtn.append(s)}}
-</script>{% endblock %}
